@@ -1,11 +1,47 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eider package registry</title>
-<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color-scheme:light dark}</style>
-<h1>Eider package registry</h1>
-<p>The packages that <code>eider search</code> and <code>eider add</code> know. The records are in
-<a href="https://github.com/eider-lang/registry">eider-lang/registry</a>, where packages are published too;
-<code>eider-pkg</code> reads <a href="v1/index.jsonl">v1/index.jsonl</a>.</p>
+<title>Eider packages</title>
+<meta name="description" content="Find a package for Eider, see which capabilities it uses, and add it to a project.">
+<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14202D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="registry.css">
+<script type="module" src="registry.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Eider, home"><picture><source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg"><img src="/logo.svg" alt="" width="122" height="40"></picture></a>
+  <nav aria-label="Main">
+    <a href="/docs/guide/getting-started.html">Docs</a>
+    <a href="/play/">Playground</a>
+    <a href="/registry/" aria-current="page">Packages</a>
+    <a href="https://github.com/eider-lang/eider-lang">GitHub</a>
+  </nav>
+</header>
+<main>
+  <h1>Packages</h1>
+  <p class="lead">Everything <code>eider search</code> and <code>eider add</code> can find. A listing says which version
+    exists and what it uses, not that the code is good: look before you add.</p>
+  <search><label for="q">Search by name, description or capability</label>
+    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="postgres"></search>
+  <p id="count" role="status">Loading the packages…</p>
+  <noscript><p>This list needs JavaScript. The same records are in <a href="v1/index.jsonl">v1/index.jsonl</a>, and
+    <code>eider search</code> reads them too.</p></noscript>
+  <ul id="list"></ul>
+  <section class="publish">
+    <h2>Publish yours</h2>
+    <p>A package stays in its own Git repository. Tag a version, write its record with one command and open a pull
+      request; a check builds it and compares the record.</p>
+    <p><a class="button" href="https://github.com/eider-lang/registry#publish-a-version">How to publish</a></p>
+  </section>
+</main>
+<footer>
+  <img src="/mark-dark.svg" alt="" width="44" height="44">
+  <p>Eider is alpha, and so is this registry.</p>
+  <nav aria-label="Footer"><a href="https://github.com/eider-lang/registry">The records</a><a href="v1/index.jsonl">Index file</a><a href="/docs/guide/capabilities.html">Capabilities</a></nav>
+</footer>
+</body>
 </html>

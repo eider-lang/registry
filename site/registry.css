@@ -1,0 +1,47 @@
+/* The look of the Eider site (eider-lang/eider-lang.github.io), whose fonts and logos this page uses: both are on one host. */
+@font-face { font-family: Outfit; src: url(/fonts/outfit-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --bg: #fbf9f4; --fg: #0e1620; --soft: #4b5766; --line: #dcd8cd; --link: #0b7468; --sea: #22b8a6; --bill: #ffb020; --field: #fff; --bad: #a8321f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14202d; --fg: #f3f1ea; --soft: #a9b5c1; --line: #2c3a49; --link: #5eead4; --field: #0e1620; --bad: #ff9d8a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { font-family: Outfit, system-ui, sans-serif; margin: 0; letter-spacing: -.02em; line-height: 1.1; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 650; }
+h2 { font-size: 1.8rem; font-weight: 600; }
+a { color: var(--link); text-underline-offset: .2em; }
+code { font: .88em "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; }
+:focus-visible { outline: 3px solid var(--bill); outline-offset: 3px; border-radius: 4px; }
+.top, main, footer { padding-inline: max(24px, calc((100vw - 1160px) / 2)); min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; }
+.brand img { display: block; }
+.top nav { display: flex; gap: 6px 26px; flex-wrap: wrap; }
+.top nav a { color: var(--fg); text-decoration: none; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+.top nav a:hover, .top nav [aria-current] { border-color: var(--bill); }
+
+main { padding-block: 44px 96px; }
+.lead { font-size: 1.2rem; max-width: 36em; margin: 18px 0 32px; color: var(--soft); }
+search label { display: block; font-weight: 600; margin-bottom: 8px; }
+#q { width: 100%; max-width: 560px; font: inherit; font-size: 1.15rem; color: var(--fg); background: var(--field); border: 2px solid var(--fg); border-radius: 999px; padding: 12px 24px; }
+#q:focus-visible { border-radius: 999px; outline-offset: 2px; }
+#q::placeholder { color: var(--soft); opacity: 1; }
+#count { color: var(--soft); margin: 18px 0 10px; }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: grid; grid-template-columns: 11em minmax(0, 1fr) auto; gap: 6px 32px; align-items: start; border-top: 1px solid var(--line); padding: 22px 0; }
+#list li[hidden] { display: none; }
+#list h3 { font-size: 1.35rem; font-weight: 600; } #list h3 a { color: var(--fg); text-decoration: none; } #list h3 a:hover { text-decoration: underline; text-decoration-color: var(--bill); }
+#list p { margin: 0; } .version, .uses { color: var(--soft); font-size: .97rem; } .uses { margin-top: 6px !important; }
+.yanked { color: var(--bad); }
+.add { font: 500 .88rem "JetBrains Mono", ui-monospace, monospace; color: var(--fg); background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; cursor: pointer; min-width: 13.5em; }
+.add:hover { background: var(--sea); border-color: var(--sea); color: #0e1620; } .add:focus-visible { border-radius: 999px; }
+.publish { border-top: 1px solid var(--line); padding-top: 56px; margin-top: 24px; } .publish p { max-width: 36em; }
+.button { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; padding: 11px 24px; border-radius: 999px; }
+.button:hover { background: var(--sea); color: #0e1620; }
+footer { background: #0a1119; color: #a9b5c1; display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; padding-block: 34px; }
+footer p { margin: 0; flex: 1 1 240px; } footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; } footer a { color: #f3f1ea; }
+@media (max-width: 760px) { main { padding-block: 24px 64px; } #list li { grid-template-columns: minmax(0, 1fr); } .add { justify-self: start; margin-top: 8px; } .top nav { gap: 4px 18px; } }

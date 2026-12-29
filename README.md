@@ -8,7 +8,7 @@ eider search postgres     # find a package
 eider add postgres        # use its newest version that your Eider can build
 ```
 
-These commands are in Eider's `main` branch and come with the release after 0.11.3.
+They need Eider 0.11.4 or newer. The same list is at <https://eider-lang.github.io/registry/>.
 
 A package stays in its own Git repository. The registry records which versions exist, what each needs, which
 [capabilities](https://github.com/eider-lang/eider-lang/blob/main/docs/site/guide/capabilities.md) it uses and the hash
